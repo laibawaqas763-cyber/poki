@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokie - Free Online Games - Play Now!</title>
+    <meta name="description" content="Play free online games at Pokie, the ultimate playground for instant web games. Try Flappy Poki, Neon Snake, 2048, Brick Breaker, and Tic-Tac-Toe AI - no downloads needed!">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background SVG pattern -->
+    <div class="bg-pattern"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo" id="logo-btn">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">pokie</span>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-bar" class="search-input" placeholder="What are you playing today?" autocomplete="off">
+                <span id="search-clear" class="search-clear">&times;</span>
+            </div>
+
+            <div class="header-actions">
+                <!-- Sound Toggle -->
+                <button id="sound-toggle" class="btn-icon" title="Toggle Sound">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Profile Customizer -->
+                <button id="profile-btn" class="profile-trigger">
+                    <div class="avatar-preview-small" id="header-avatar-container">
+                        <!-- Custom SVG dynamic avatar -->
+                    </div>
+                    <span id="header-username">Gamer</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Categories Bar -->
+        <div class="categories-bar" id="categories-container">
+            <button class="category-pill active" data-category="all">All Games</button>
+            <button class="category-pill" data-category="action">Action</button>
+            <button class="category-pill" data-category="puzzle">Puzzle</button>
+            <button class="category-pill" data-category="arcade">Arcade</button>
+            <button class="category-pill" data-category="casual">Casual</button>
+            <button class="category-pill" data-category="multiplayer">2 Player</button>
+            <button class="category-pill special" id="surprise-btn">🎲 Surprise Me</button>
+        </div>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            <!-- Sidebar Navigation -->
+            <aside class="app-sidebar">
+                <button class="sidebar-nav-item active" data-category="all">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Home
+                </button>
+                <button class="sidebar-nav-item" data-category="action">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Action
+                </button>
+                <button class="sidebar-nav-item" data-category="puzzle">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 113.536 0V21h2v-2.757"></path></svg>
+                    Puzzle
+                </button>
+                <button class="sidebar-nav-item" data-category="arcade">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22a10 10 0 100-20 10 10 0 000 20zM12 6V12h6"></path></svg>
+                    Arcade
+                </button>
+                <button class="sidebar-nav-item" data-category="casual">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    Casual
+                </button>
+                <button class="sidebar-nav-item" data-category="multiplayer">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    2 Player
+                </button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- Games Bento Grid -->
+                <div class="games-grid" id="games-grid">
+                    <!-- Dynamic Tiles injected here -->
+                </div>
+
+                <!-- Game Cinema Area -->
+                <div class="game-arena" id="game-arena">
+                    <div class="game-arena-top">
+                        <button class="btn-back" id="back-to-grid">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Back to Games
+                        </button>
+                        <h2 class="game-arena-title" id="game-title">Game Title</h2>
+                    </div>
+
+                    <!-- Canvas Viewport Frame -->
+                    <div class="game-viewport-container" id="game-viewport-container">
+                        <canvas id="game-canvas" class="game-canvas"></canvas>
+                        
+                        <!-- Start Screen Overlay -->
+                        <div class="game-start-overlay" id="game-start-overlay">
+                            <div class="game-start-thumb" id="game-start-icon">🎮</div>
+                            <h2 class="game-start-title" id="game-start-title">Play Game</h2>
+                            <p class="game-start-desc" id="game-start-desc">Click Play Now to start playing instantly. No download required!</p>
+                            <button class="btn-play-now" id="btn-play-now">PLAY NOW</button>
+                        </div>
+                    </div>
+
+                    <!-- Actions and Stats Strip -->
+                    <div class="game-control-strip">
+                        <div class="game-stats-row">
+                            <div class="stat-item" title="High Score">
+                                🏆 Highscore: <strong id="game-highscore-val">0</strong>
+                            </div>
+                            <div class="stat-item" title="Times Played">
+                                🎮 Played: <strong id="game-plays-val">0</strong> times
+                            </div>
+                        </div>
+                        <div class="game-actions-row">
+                            <button class="btn-game-action" id="like-btn">
+                                <span>👍</span> <span id="likes-count">Like</span>
+                            </button>
+                            <button class="btn-game-action dislike" id="dislike-btn">
+                                <span>👎</span> <span id="dislikes-count">Dislike</span>
+                            </button>
+                            <button class="btn-game-action" id="fullscreen-btn">
+                                🖥️ Fullscreen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Game Details & Comments -->
+                    <div class="game-details-grid">
+                        <div class="game-description-box">
+                            <h3>About <span id="info-game-title">the Game</span></h3>
+                            <p id="game-description">Game description goes here.</p>
+                            
+                            <div class="game-controls-box">
+                                <h4>Controls</h4>
+                                <div class="controls-list" id="game-controls-list">
+                                    <!-- Dynamic control badges -->
+                                </div>
+                            </div>
+
+                            <!-- Comments Section -->
+                            <div class="comments-section">
+                                <h3>Gamer Chat</h3>
+                                <div class="comment-input-form">
+                                    <textarea class="comment-textarea" id="comment-text" placeholder="Share your strategy or thoughts on this game..."></textarea>
+                                    <button class="btn-submit-comment" id="comment-submit">Post</button>
+                                </div>
+                                <div class="comments-list" id="comments-list">
+                                    <!-- Comments list -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side list of Related Games -->
+                        <div class="related-games-box">
+                            <h3>More Games</h3>
+                            <div class="related-list" id="related-games-list">
+                                <!-- Related games dynamically loaded -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>pokie</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">For Developers</a>
+                    <a href="#">Privacy Center</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact</a>
+                </div>
+                <p class="footer-copyright">&copy; 2026 Pokie. Let the world play.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Backdrop overlay for Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- Slide-out Profile Drawer -->
+    <div class="profile-drawer" id="profile-drawer">
+        <div class="drawer-header">
+            <h2>Poki Profile</h2>
+            <button id="drawer-close" class="btn-icon" style="border:none; background:none; font-size:1.5rem;">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <!-- Custom username input -->
+            <div class="username-input-group">
+                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Player Tag</label>
+                <input type="text" id="username-input" class="username-input" value="Gamer" maxlength="15">
+            </div>
+
+            <!-- Avatar builder -->
+            <div class="avatar-builder-section">
+                <div class="avatar-character-frame" id="builder-avatar-frame">
+                    <!-- SVG built avatar model will render here -->
+                </div>
+                <div class="avatar-controls">
+                    <!-- Color Options -->
+                    <div class="avatar-control-group">
+                        <label>Body Color</label>
+                        <div class="color-options" id="avatar-colors">
+                            <!-- Injected programmatically -->
+                        </div>
+                    </div>
+                    <!-- Eyes Selection -->
+                    <div class="avatar-control-group">
+                        <label>Eyes Style</label>
+                        <div class="select-options" id="avatar-eyes">
+                            <button class="select-btn active" data-eyes="cute">Cute</button>
+                            <button class="select-btn" data-eyes="cool">Cool</button>
+                            <button class="select-btn" data-eyes="angry">Angry</button>
+                            <button class="select-btn" data-eyes="dizzy">Dizzy</button>
+                            <button class="select-btn" data-eyes="pirate">Pirate</button>
+                            <button class="select-btn" data-eyes="happy">Happy</button>
+                        </div>
+                    </div>
+                    <!-- Expression / Mouth Selection -->
+                    <div class="avatar-control-group">
+                        <label>Mouth Expression</label>
+                        <div class="select-options" id="avatar-mouth">
+                            <button class="select-btn active" data-mouth="smile">Smile</button>
+                            <button class="select-btn" data-mouth="surprised">Ooh</button>
+                            <button class="select-btn" data-mouth="flat">Meh</button>
+                            <button class="select-btn" data-mouth="laugh">Haha</button>
+                            <button class="select-btn" data-mouth="tongue">Blehh</button>
+                            <button class="select-btn" data-mouth="sad">Sad</button>
+                        </div>
+                    </div>
+                    <!-- Headwear Selection -->
+                    <div class="avatar-control-group">
+                        <label>Headwear</label>
+                        <div class="select-options" id="avatar-hat">
+                            <button class="select-btn active" data-hat="none">None</button>
+                            <button class="select-btn" data-hat="hat">Cap</button>
+                            <button class="select-btn" data-hat="crown">Crown</button>
+                            <button class="select-btn" data-hat="horns">Horns</button>
+                            <button class="select-btn" data-hat="headband">Ninja</button>
+                            <button class="select-btn" data-hat="headphones">Gamer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats dashboard -->
+            <div class="stats-section">
+                <h3>Your Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-card-value" id="stats-played-count">0</span>
+                        <span class="stat-card-label">Games Played</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-card-value" id="stats-playtime">0m</span>
+                        <span class="stat-card-label">Play Time</span>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top:0.5rem;">My Highscores</h3>
+                <div class="highscores-list" id="stats-highscores">
+                    <!-- Injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast message -->
+    <div class="toast-notification" id="toast">Achievement Unlocked!</div>
+
+    <!-- Game codes modules and main script -->
+    <script src="games/flappy_poki.js"></script>
+    <script src="games/neon_snake.js"></script>
+    <script src="games/game_2048.js"></script>
+    <script src="games/brick_breaker.js"></script>
+    <script src="games/tictactoe_ai.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
